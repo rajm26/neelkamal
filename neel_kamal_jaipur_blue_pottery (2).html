@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neel Kamal — Jaipur Blue Pottery</title>
+  <meta name="description" content="Handmade Jaipur Blue Pottery — Plates, Vases, Bowls, Tiles, and Artisanal Workshops by Neel Kamal.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a href="#home" class="logo">Neel Kamal <span>• Blue Pottery</span></a>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-links" id="navMenu">
+        <a href="#home">Home</a>
+        <a href="#history">History</a>
+        <a href="#shop">Shop</a>
+        <a href="#workshop">Workshop</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <button type="button" class="btn btn-primary cart-btn" id="cartToggleBtn" aria-label="Open shopping cart">
+        Cart (<span id="cartCount">0</span>)
+      </button>
+    </nav>
+  </header>
+
+  <!-- Cart Drawer -->
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button type="button" class="icon-close" id="closeCartBtn" aria-label="Close cart">&times;</button>
+    </div>
+    <div id="cartBody" class="cart-body">
+      <ul id="cartItems" class="cart-items"></ul>
+      <p id="cartEmptyMsg" class="cart-empty">Your cart is empty. Add a handcrafted piece from the collection.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong>&#8377;<span id="cartTotal">0</span></strong>
+      </div>
+      <form id="checkoutForm" class="checkout-form" novalidate>
+        <input type="text" id="cName" placeholder="Your Full Name" autocomplete="name" required>
+        <input type="tel" id="cPhone" placeholder="10-Digit Phone Number" autocomplete="tel" required>
+        <input type="text" id="cAdd" placeholder="Delivery Address (Jaipur / Pan-India)" autocomplete="street-address" required>
+        <button type="submit" class="btn btn-primary btn-full">Place Order</button>
+      </form>
+      <p id="orderMsg" class="form-feedback" role="status" aria-live="polite"></p>
+    </div>
+  </aside>
+  <div id="cartBackdrop" class="backdrop" aria-hidden="true"></div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <p class="eyebrow">Handcrafted in Jaipur</p>
+        <h1>Where Blue Blooms<br>on White Clay</h1>
+        <p class="hero-lead">
+          Handmade Jaipur Blue Pottery — Plates, Vases, Bowls &amp; Tiles, crafted with quartz stone dough and painted with love by local master artisans.
+        </p>
+        <div class="hero-actions">
+          <a href="#shop" class="btn btn-primary">Explore Collection</a>
+          <a href="#workshop" class="btn btn-gold">Book a Workshop</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="hero-pottery.jpg" alt="Hand-painted Jaipur Blue Pottery vases, bowls, and plates arranged on sandstone">
+      </div>
+    </section>
+
+    <!-- History -->
+    <section id="history" class="section-pad">
+      <div class="section-head">
+        <h2>History of Blue Pottery</h2>
+        <p class="section-sub">Persia se Jaipur tak ka safar</p>
+      </div>
+      <div class="timeline">
+        <article class="timeline-card">
+          <span class="era-tag">14th Century</span>
+          <h3>Persian Roots</h3>
+          <p>Originated in Persia &amp; Central Asia, where vibrant turquoise and cobalt glazes became prized across royal courts.</p>
+        </article>
+        <article class="timeline-card">
+          <span class="era-tag">Mughal Era</span>
+          <h3>Arrival in India</h3>
+          <p>Travelled to India with Mughal artisans, inspiring architectural tiles and fine decorative vessels in Delhi and Agra.</p>
+        </article>
+        <article class="timeline-card">
+          <span class="era-tag">Jaipur Royal Era</span>
+          <h3>Royal Patronage</h3>
+          <p>Maharaja Sawai Ram Singh II invited master potters to Jaipur, turning the Pink City into its enduring home.</p>
+        </article>
+        <article class="timeline-card">
+          <span class="era-tag">Modern Revival</span>
+          <h3>Global Heritage</h3>
+          <p>Kripal Singh Shekhawat revived the craft in the 1960s, earning GI recognition and making Jaipur Blue Pottery world-famous.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Shop -->
+    <section id="shop" class="section-pad">
+      <div class="section-head">
+        <h2>Shop Collection</h2>
+        <p class="section-sub">Lead-free quartz ceramic glazes fired at low temperatures</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="Filter pottery products by category">
+        <button type="button" class="filter-btn active" data-category="all">All</button>
+        <button type="button" class="filter-btn" data-category="plate">Plates</button>
+        <button type="button" class="filter-btn" data-category="vase">Vases</button>
+        <button type="button" class="filter-btn" data-category="bowl">Bowls</button>
+        <button type="button" class="filter-btn" data-category="tile">Tiles</button>
+      </div>
+      <div class="product-grid" id="productsGrid"></div>
+    </section>
+
+    <!-- Workshop -->
+    <section id="workshop" class="section-pad">
+      <div class="workshop-banner">
+        <div class="section-head light">
+          <h2>Join Our Blue Pottery Workshop</h2>
+          <p class="section-sub light">Khud apne haath se Blue Pottery banana seekho!</p>
+        </div>
+
+        <div class="workshop-grid">
+          <article class="card workshop-card">
+            <img src="plate-floral.jpg" alt="1-Day Beginner Blue Pottery plate painting workshop">
+            <div class="card-body">
+              <h3>1-Day Beginner</h3>
+              <p>Brushwork basics, cobalt pigment mixing &amp; 1 hand-painted plate to take home.</p>
+              <p class="price">&#8377;999</p>
+              <button type="button" class="btn btn-primary book-btn" data-workshop="1-Day Beginner — &#8377;999">Book Now</button>
+            </div>
+          </article>
+
+          <article class="card workshop-card">
+            <img src="workshop-pottery.jpg" alt="Master artisan demonstrating Blue Pottery brushwork in 3-Day Masterclass">
+            <div class="card-body">
+              <h3>3-Day Masterclass</h3>
+              <p>Complete studio immersion: quartz dough moulding, traditional motifs &amp; kiln glazing.</p>
+              <p class="price">&#8377;2,499</p>
+              <button type="button" class="btn btn-primary book-btn" data-workshop="3-Day Masterclass — &#8377;2,499">Book Now</button>
+            </div>
+          </article>
+
+          <article class="card workshop-card">
+            <img src="tiles-set.jpg" alt="Group Blue Pottery tile painting session">
+            <div class="card-body">
+              <h3>Private Group Session</h3>
+              <p>Curated 3-hour studio experience for families, college groups &amp; corporate teams (up to 6).</p>
+              <p class="price">&#8377;3,999</p>
+              <button type="button" class="btn btn-primary book-btn" data-workshop="Private Group Session — &#8377;3,999">Book Now</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section-pad">
+      <div class="section-head">
+        <h2>Visit or Message Us</h2>
+        <p class="section-sub">Amer Road Studio, Jaipur &bull; Custom orders &amp; studio visits welcome</p>
+      </div>
+      <div class="contact-wrap">
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="form-row">
+            <label for="contactName">Name</label>
+            <input type="text" id="contactName" placeholder="Your Name" required>
+          </div>
+          <div class="form-row">
+            <label for="contactEmail">Email</label>
+            <input type="email" id="contactEmail" placeholder="you@example.com" required>
+          </div>
+          <div class="form-row">
+            <label for="contactMsg">Message</label>
+            <textarea id="contactMsg" rows="4" placeholder="Tell us about custom orders, bulk gifting, or studio timings..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p id="contactStatus" class="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Workshop Booking Modal -->
+  <div id="bookModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Book Workshop</h3>
+        <button type="button" class="icon-close" id="closeModalBtn" aria-label="Close booking dialog">&times;</button>
+      </div>
+      <p id="modalWorkshopName" class="modal-subtitle"></p>
+      <form id="bookingForm" novalidate>
+        <input type="text" id="bName" placeholder="Your Full Name" required>
+        <input type="tel" id="bPhone" placeholder="10-Digit WhatsApp / Phone Number" required>
+        <input type="date" id="bDate" aria-label="Preferred workshop date" required>
+        <button type="submit" class="btn btn-primary btn-full">Confirm Booking</button>
+      </form>
+      <p id="bookingStatus" class="form-feedback" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    <p>&copy; 2026 Neel Kamal Blue Pottery, Jaipur. Handcrafted with tradition.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
